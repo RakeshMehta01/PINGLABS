@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { siteConfig } from "@/config/site";
+import { coursePricing, formatOriginalPrice, formatPrice } from "@/config/pricing";
 import { plannedPillars } from "@/data/courses";
 import { Container } from "@/components/ui/Container";
 import { LinkButton } from "@/components/ui/Button";
@@ -14,6 +15,9 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
+  const ccnaPrice = coursePricing.ccna;
+  const originalFee = ccnaPrice ? formatOriginalPrice(ccnaPrice) : "₹14,999";
+
   return (
     <>
       <PageHeader
@@ -32,8 +36,19 @@ export default function AboutPage() {
                   <p className="text-xs sm:text-sm text-zinc-600">Live online classes</p>
                 </div>
                 <div className="rounded-2xl sm:rounded-3xl bg-zinc-50 border border-zinc-200 p-4 sm:p-6 space-y-1">
-                  <p className="text-2xl sm:text-3xl font-bold text-pl-black">₹3,999</p>
-                  <p className="text-xs sm:text-sm text-zinc-600">Transparent founding fee</p>
+                  <div className="flex flex-wrap items-baseline gap-2">
+                    {originalFee ? (
+                      <span className="text-sm sm:text-base font-semibold line-through text-zinc-400 tabular-nums">
+                        {originalFee}
+                      </span>
+                    ) : null}
+                    <p className="text-2xl sm:text-3xl font-bold text-pl-black tabular-nums">
+                      {ccnaPrice ? formatPrice(ccnaPrice) : "₹3,999"}
+                    </p>
+                  </div>
+                  <p className="text-xs sm:text-sm text-zinc-600">
+                    {ccnaPrice?.label ?? "Founding Batch Fee"}
+                  </p>
                 </div>
                 <div className="rounded-2xl sm:rounded-3xl bg-zinc-50 border border-zinc-200 p-4 sm:p-6 space-y-1">
                   <p className="text-base sm:text-xl font-bold text-pl-black leading-snug">Packet Tracer + EVE-NG</p>

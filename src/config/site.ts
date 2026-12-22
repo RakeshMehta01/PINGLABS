@@ -5,8 +5,8 @@
  */
 export const siteConfig = {
   name: "PINGLABS",
-  domain: "pinglabs.com",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://pinglabs.com",
+  domain: "pinglabs.in",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://pinglabs.in",
   tagline: "Understand Networks. Build Real Skills.",
   description:
     "Live online Cisco CCNA training by PINGLABS. Practical, concept-first networking education in simple English for students, graduates, working IT professionals, and career changers in India and worldwide.",
@@ -20,7 +20,7 @@ export const siteConfig = {
       "Lifetime access to completed course recordings after course completion, subject to our recording-access policy.",
   },
   contact: {
-    email: "info@pinglabs.com",
+    email: "info@pinglabs.in",
     /** Pending — founder will provide later */
     phoneDisplay: null as string | null,
     whatsappUrl: null as string | null,
@@ -32,7 +32,7 @@ export const siteConfig = {
     registeredAddress: null as string | null,
     jurisdiction: null as string | null,
     gstRegistered: false,
-    grievanceEmail: "info@pinglabs.com",
+    grievanceEmail: "info@pinglabs.in",
     grievanceOfficerName: null as string | null,
     privacyPolicyVersion: "v1.0",
     lastUpdated: "December 21, 2026",

@@ -25,6 +25,7 @@ export interface CourseFaq {
 export interface CoursePricingConfig {
   courseSlug: string;
   label: string;
+  originalAmount?: number;
   amount: number;
   currency: "INR";
   currencySymbol: "₹";

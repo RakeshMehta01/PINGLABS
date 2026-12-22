@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
-import { coursePricing, formatPrice } from "@/config/pricing";
+import { coursePricing, formatOriginalPrice, formatPrice } from "@/config/pricing";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
 
 export const metadata: Metadata = {
   title: "Terms and Conditions",
   description:
-    "Terms and Conditions governing pinglabs.com, live CCNA training, fees, recording access, disclaimers, and limitation of liability.",
+    "Terms and Conditions governing pinglabs.in, live CCNA training, fees, recording access, disclaimers, and limitation of liability.",
   alternates: { canonical: "/terms-and-conditions" },
 };
 
@@ -19,7 +19,7 @@ export default function TermsPage() {
       <PageHeader
         eyebrow={`Legal · Last Updated ${siteConfig.legal.lastUpdated}`}
         title="Terms and Conditions"
-        description="Rules, disclaimers, and liability boundaries governing access to pinglabs.com and PINGLABS training."
+        description="Rules, disclaimers, and liability boundaries governing access to pinglabs.in and PINGLABS training."
       />
 
       <section className="py-10 sm:py-16 bg-white">
@@ -80,7 +80,14 @@ export default function TermsPage() {
                 </h2>
                 <ul className="list-disc space-y-1.5 pl-5">
                   <li>
-                    <strong>Founding-Batch Fee:</strong>{" "}
+                    <strong>Founding Batch Fee:</strong>{" "}
+                    {ccnaPrice && formatOriginalPrice(ccnaPrice) ? (
+                      <>
+                        <span className="line-through text-zinc-400">
+                          {formatOriginalPrice(ccnaPrice)}
+                        </span>{" "}
+                      </>
+                    ) : null}
                     {ccnaPrice ? formatPrice(ccnaPrice) : "₹3,999"} (PINGLABS is not currently GST-registered; no separate GST is charged). Fees for future batches or new courses are configurable and communicated prior to enrolment.
                   </li>
                   <li>

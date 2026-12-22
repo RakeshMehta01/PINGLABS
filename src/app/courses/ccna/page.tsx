@@ -11,7 +11,7 @@ import {
   Ticket,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { coursePricing, formatPrice } from "@/config/pricing";
+import { coursePricing, formatOriginalPrice, formatPrice } from "@/config/pricing";
 import { ccnaCourse } from "@/data/courses/ccna";
 import { Container } from "@/components/ui/Container";
 import { LinkButton } from "@/components/ui/Button";
@@ -22,7 +22,7 @@ import { FaqAccordion } from "@/components/ui/FaqAccordion";
 export const metadata: Metadata = {
   title: "Cisco CCNA Training (200-301)",
   description:
-    "Live online Cisco CCNA training by PINGLABS: 40 live hours, Packet Tracer & EVE-NG labs, simple English instruction, ₹3,999 founding-batch fee.",
+    "Live online Cisco CCNA training by PINGLABS: 40 live hours, Packet Tracer & EVE-NG labs, simple English instruction, ₹3,999 Founding Batch Fee (down from ₹14,999).",
   alternates: { canonical: "/courses/ccna" },
 };
 
@@ -205,9 +205,16 @@ export default function CcnaCoursePage() {
                     <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#FF7A00]">
                       {price.label}
                     </p>
-                    <p className="mt-1 text-3xl sm:text-4xl font-bold tabular-nums tracking-tight text-white">
-                      {formatPrice(price)}
-                    </p>
+                    <div className="mt-1 flex flex-wrap items-baseline gap-2.5">
+                      {formatOriginalPrice(price) ? (
+                        <span className="text-lg sm:text-xl font-medium line-through text-zinc-500 tabular-nums">
+                          {formatOriginalPrice(price)}
+                        </span>
+                      ) : null}
+                      <p className="text-3xl sm:text-4xl font-bold tabular-nums tracking-tight text-white">
+                        {formatPrice(price)}
+                      </p>
+                    </div>
                     {price.taxNote ? (
                       <p className="mt-1.5 text-xs text-zinc-400">
                         {price.taxNote}

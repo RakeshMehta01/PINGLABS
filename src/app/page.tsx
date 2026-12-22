@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, MonitorPlay, ShieldCheck, Terminal } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { coursePricing, formatPrice } from "@/config/pricing";
+import { coursePricing, formatOriginalPrice, formatPrice } from "@/config/pricing";
 import { ccnaCourse } from "@/data/courses/ccna";
 import { plannedPillars } from "@/data/courses";
 import { Container } from "@/components/ui/Container";
@@ -91,7 +91,15 @@ export default function HomePage() {
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 sm:gap-3 pt-1 sm:pt-2 max-w-xs sm:max-w-none mx-auto">
               <LinkButton href="/contact" size="lg" className="w-full sm:w-auto">
-                Enquire — {ccnaPrice ? formatPrice(ccnaPrice) : "₹3,999"}
+                <span>Enquire -</span>
+                {ccnaPrice && formatOriginalPrice(ccnaPrice) ? (
+                  <span className="line-through opacity-75 font-normal tabular-nums">
+                    {formatOriginalPrice(ccnaPrice)}
+                  </span>
+                ) : null}
+                <span className="tabular-nums">
+                  {ccnaPrice ? formatPrice(ccnaPrice) : "₹3,999"}
+                </span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </LinkButton>
               <LinkButton href="/courses/ccna" variant="ghostLight" size="lg" className="w-full sm:w-auto">
@@ -153,11 +161,18 @@ export default function HomePage() {
               </div>
               <div className="space-y-1 sm:space-y-2 pt-5 sm:pt-8">
                 <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-black/75">
-                  Founding Batch
+                  {ccnaPrice?.label ?? "Founding Batch Fee"}
                 </p>
-                <p className="text-3xl sm:text-5xl font-bold tracking-tight tabular-nums">
-                  {ccnaPrice ? formatPrice(ccnaPrice) : "₹3,999"}
-                </p>
+                <div className="flex flex-wrap items-baseline gap-2.5">
+                  {ccnaPrice && formatOriginalPrice(ccnaPrice) ? (
+                    <span className="text-lg sm:text-2xl font-semibold line-through text-black/55 tabular-nums">
+                      {formatOriginalPrice(ccnaPrice)}
+                    </span>
+                  ) : null}
+                  <p className="text-3xl sm:text-5xl font-bold tracking-tight tabular-nums">
+                    {ccnaPrice ? formatPrice(ccnaPrice) : "₹3,999"}
+                  </p>
+                </div>
                 <p className="text-xs sm:text-sm font-medium text-black/80">
                   Full one-time fee. Exam voucher is separate.
                 </p>

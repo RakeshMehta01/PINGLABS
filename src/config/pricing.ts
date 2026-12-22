@@ -9,6 +9,7 @@ export const coursePricing: Record<string, CoursePricingConfig> = {
   ccna: {
     courseSlug: "ccna",
     label: "Founding Batch Fee",
+    originalAmount: 14999,
     amount: 3999,
     currency: "INR",
     currencySymbol: "₹",
@@ -23,4 +24,9 @@ export const coursePricing: Record<string, CoursePricingConfig> = {
 
 export function formatPrice(config: CoursePricingConfig): string {
   return `${config.currencySymbol}${config.amount.toLocaleString("en-IN")}`;
+}
+
+export function formatOriginalPrice(config: CoursePricingConfig): string | null {
+  if (!config.originalAmount) return null;
+  return `${config.currencySymbol}${config.originalAmount.toLocaleString("en-IN")}`;
 }

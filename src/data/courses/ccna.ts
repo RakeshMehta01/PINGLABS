@@ -168,7 +168,7 @@ export const ccnaCourse: CourseDefinition = {
     {
       question: "Is the official Cisco CCNA exam voucher included in ₹3,999?",
       answer:
-        "The ₹3,999 founding-batch fee covers PINGLABS live online training and learning activities. The official Cisco CCNA 200-301 exam fee is paid separately to Cisco / Pearson VUE.",
+        "The ₹3,999 Founding Batch Fee (discounted from ₹14,999) covers PINGLABS live online training and learning activities. The official Cisco CCNA 200-301 exam fee is paid separately to Cisco / Pearson VUE.",
     },
     {
       question: "Does the course cover both CCNA v1.1 and v2.0?",

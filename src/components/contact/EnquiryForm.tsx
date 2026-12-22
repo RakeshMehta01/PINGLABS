@@ -167,7 +167,7 @@ export function EnquiryForm() {
         }
         setSubmitError(
           data?.message ??
-            "Could not submit your enquiry right now. Please try again or email info@pinglabs.com."
+            "Could not submit your enquiry right now. Please try again or email info@pinglabs.in."
         );
         return;
       }
@@ -175,7 +175,7 @@ export function EnquiryForm() {
       setSubmittedRef(data.referenceId);
     } catch {
       setSubmitError(
-        "Network error while sending your enquiry. Please check your connection or email info@pinglabs.com."
+        "Network error while sending your enquiry. Please check your connection or email info@pinglabs.in."
       );
     } finally {
       setIsSubmitting(false);
@@ -205,10 +205,10 @@ export function EnquiryForm() {
             <p className="text-xs text-zinc-600">
               Need to add anything? Email{" "}
               <a
-                href="mailto:info@pinglabs.com"
+                href="mailto:info@pinglabs.in"
                 className="font-semibold text-[#CC0000] hover:underline"
               >
-                info@pinglabs.com
+                info@pinglabs.in
               </a>{" "}
               with your reference ID.
             </p>

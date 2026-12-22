@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
-import { coursePricing, formatPrice } from "@/config/pricing";
+import { coursePricing, formatOriginalPrice, formatPrice } from "@/config/pricing";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
 
@@ -44,7 +44,14 @@ export default function RefundPolicyPage() {
                 </h2>
                 <ul className="list-disc space-y-1.5 pl-5">
                   <li>
-                    <strong>Founding-Batch Fee:</strong>{" "}
+                    <strong>Founding Batch Fee:</strong>{" "}
+                    {ccnaPrice && formatOriginalPrice(ccnaPrice) ? (
+                      <>
+                        <span className="line-through text-zinc-400">
+                          {formatOriginalPrice(ccnaPrice)}
+                        </span>{" "}
+                      </>
+                    ) : null}
                     {ccnaPrice ? formatPrice(ccnaPrice) : "₹3,999"} for the initial Cisco CCNA training batch (PINGLABS is not currently GST-registered; no separate GST is charged).
                   </li>
                   <li>

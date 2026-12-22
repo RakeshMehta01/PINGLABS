@@ -6,7 +6,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "Comprehensive Privacy Policy for PINGLABS (pinglabs.com) detailing personal data collection, consent, cloud storage, third-party limits, and user rights.",
+    "Comprehensive Privacy Policy for PINGLABS (pinglabs.in) detailing personal data collection, consent, cloud storage, third-party limits, and user rights.",
   alternates: { canonical: "/privacy-policy" },
 };
 
@@ -16,7 +16,7 @@ export default function PrivacyPolicyPage() {
       <PageHeader
         eyebrow={`Legal · Last Updated ${siteConfig.legal.lastUpdated}`}
         title="Privacy Policy"
-        description="How PINGLABS collects, uses, protects, and limits responsibility for personal information on pinglabs.com."
+        description="How PINGLABS collects, uses, protects, and limits responsibility for personal information on pinglabs.in."
       />
 
       <section className="py-10 sm:py-16 bg-white">
