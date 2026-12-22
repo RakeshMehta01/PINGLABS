@@ -80,10 +80,13 @@
   - Installed `firebase-admin` and created server-only Firebase Admin initializer (`src/lib/firebase/admin.ts`).
   - Implemented `FirestoreEnquiryRepository` (`src/lib/repositories/firestoreEnquiryRepository.ts`), IP rate limiter (`src/lib/security/rateLimit.ts`), `POST /api/enquiries` (`src/app/api/enquiries/route.ts`), and closed `firestore.rules`.
   - Wired `EnquiryForm` (`src/components/contact/EnquiryForm.tsx`) to `POST /api/enquiries` with loading, error, and confirmed reference ID states, and added `docs/phase-5-firebase-setup.md`.
+- **Phase 6 Completed & Live Verified (`D-034`, `D-035`):**
+  - Updated domain to `pinglabs.in` (`info@pinglabs.in`) and pricing to `₹14,999 → ₹3,999 Founding Batch Fee` across all pages and metadata.
+  - Migrated hosting from Netlify Free to **Cloudflare Workers Free (`$0/mo`, zero badge)** via `@opennextjs/cloudflare` (`open-next.config.ts`, `wrangler.jsonc`) and replaced `firebase-admin` with a zero-dependency Web Crypto + Firestore REST API client (`src/lib/firebase/rest.ts`).
+  - Verified live `https://pinglabs.in` (`200 OK` across all 13 checked routes including `/sitemap.xml` and `/robots.txt`), security headers (`X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`), and live Firestore enquiry persistence (`PL-2026-PU8QD8`).
+
 ## Pending Work
-- Add Firebase project credentials (`FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY`) to `.env.local` and Netlify environment variables (see `docs/phase-5-firebase-setup.md`) to store live enquiries in Firestore.
-- Phase 6 (SEO, Security & Performance verification) and Phase 7 (Netlify deployment & launch checklist) pending approval.
-- Remaining deferred items tracked in `PENDING_INFORMATION.md` (phone/WhatsApp later, legal entity name later, batch dates/timings TBC, legal counsel review before public enrolment).
+- Optional future updates tracked in `PENDING_INFORMATION.md` (phone/WhatsApp later, formal registered entity/GST details later, batch dates/timings TBC).
 
 ---
 
@@ -97,4 +100,4 @@
 ---
 
 ## Next Steps
-- **Ready for Phase 6** (SEO metadata/sitemap audit, security headers/XSS/rate-limit verification, and performance/accessibility checks) or live Firebase credential testing once `.env.local` is configured.
+- **Launched & Live** at `https://pinglabs.in` on Cloudflare Workers Free + Firebase Firestore. Next optional steps: submit `https://pinglabs.in/sitemap.xml` in Google Search Console and update `src/data/batches.ts` when founding batch dates are finalized.
