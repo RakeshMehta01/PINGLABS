@@ -6,7 +6,7 @@ This guide explains how to connect the live `/api/enquiries` endpoint to Firebas
 
 ## 1. Create the Firebase Project & Firestore Database
 
-1. Go to [Firebase Console](https://console.firebase.google.com/) and create a project (e.g., `pinglabs-prod`).
+1. Go to [Firebase Console](https://console.firebase.google.com/) and create a new project (for example, `your-firebase-project-id`).
 2. Open **Build → Firestore Database → Create database**.
 3. Choose **Production mode** and select the **`asia-south1` (Mumbai)** region (lowest latency for Indian learners; works globally).
 4. In **Firestore Database → Rules**, paste the contents of `firestore.rules` from the project root and publish:
@@ -43,7 +43,7 @@ From that JSON file, extract three values:
 Copy `.env.example` to `.env.local` in the project root and fill in the three Firebase Admin variables:
 
 ```env
-NEXT_PUBLIC_SITE_URL=https://pinglabs.com
+NEXT_PUBLIC_SITE_URL=https://your-domain.in
 FIREBASE_PROJECT_ID=your-project-id
 FIREBASE_CLIENT_EMAIL=firebase-adminsdk-xxxxx@your-project-id.iam.gserviceaccount.com
 FIREBASE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n"

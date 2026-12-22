@@ -4,6 +4,11 @@
   command = "npm run build"
   publish = ".next"
 
+[build.environment]
+  # NEXT_PUBLIC_* values are intentionally public in the browser bundle;
+  # omit them from secret scanning while keeping FIREBASE_* keys strictly scanned.
+  SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_SITE_URL,NEXT_PUBLIC_ANALYTICS_ENABLED"
+
 [[headers]]
   for = "/*"
   [headers.values]
