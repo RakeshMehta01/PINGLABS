@@ -1,13 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { siteConfig } from "@/config/site";
-import { FirebaseNotConfiguredError } from "@/lib/firebase/admin";
+import { FirebaseNotConfiguredError } from "@/lib/firebase/rest";
 import { generateEnquiryReference } from "@/lib/repositories/enquiryRepository";
 import { getEnquiryRepository } from "@/lib/repositories/firestoreEnquiryRepository";
 import { checkRateLimit } from "@/lib/security/rateLimit";
 import { enquirySchema } from "@/lib/validation/enquiry";
 import type { EnquiryRecord } from "@/types";
 
-export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 function getClientIp(request: NextRequest): string {

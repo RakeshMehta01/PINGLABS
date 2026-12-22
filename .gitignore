@@ -31,5 +31,7 @@ Thumbs.db
 *.tsbuildinfo
 next-env.d.ts
 
-# Netlify local
+# Netlify / Cloudflare build outputs
 .netlify
+.open-next
+.wrangler
