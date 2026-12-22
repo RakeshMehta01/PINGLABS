@@ -1,0 +1,12 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // All enquiry writes happen strictly on the server via Firebase Admin SDK
+    // (/api/enquiries), and the founder reads enquiries in Firebase Console.
+    // Client SDK access is completely disabled.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

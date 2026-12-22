@@ -1,0 +1,13 @@
+# Lightweight Netlify configuration (does not couple app code to Netlify APIs).
+# Build uses Netlify's official OpenNext-based Next.js runtime automatically.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
